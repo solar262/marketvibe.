@@ -7,7 +7,7 @@ import type { BusinessLead } from "@/lib/types";
 
 const countries = ["United Kingdom", "Ireland", "Germany", "France", "Spain", "United States"];
 const categories = ["estate agents", "building contractors", "architects", "property services", "roofers", "plumbers", "local shops"];
-const services = ["Property development", "Website design", "SEO", "Lead generation", "Digital marketing"];
+const services = ["Property development", "Web design", "SEO", "Lead generation", "Digital marketing"];
 
 type ScanResponse = { leads?: BusinessLead[]; sourceNote?: string; error?: string };
 
