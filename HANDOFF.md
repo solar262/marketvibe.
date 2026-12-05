@@ -145,3 +145,28 @@ Commit and push the updated HANDOFF.md and handoff.json on marketvibe-integratio
 
 Preserve all completed work. Make only relevant changes, run the smallest useful tests, update HANDOFF.md and handoff.json before finishing, and return evidence of completion.
 ```
+
+
+## 2026-12-05 — Autonomous revenue transformation branch
+
+- Working repository: `solar262/marketvibe.` (the existing MarketVibe Next.js application).
+- Base branch: `main`; working branch: `marketvibe-autonomous-revenue-20261205`.
+- Production was not modified and the working branch has not been merged.
+- Repositioned the homepage around evidence-led business opportunity intelligence. Removed unverified testimonial and performance-metric claims and replaced them with a clearly labelled illustrative product preview.
+- Replaced `/free-leads` redirect with a public scanner for estate agents, building contractors, architects, property services and other supported local categories.
+- Added `/api/public-opportunity-scan`, which returns only real public-listing results and never substitutes generated/demo companies. The response omits direct email and phone fields. The scanner explains that website scores are not buyer-intent scores.
+- Extended the existing OpenStreetMap category mapping for the property-sector categories; no new paid provider or database was added.
+- Added scanner navigation, footer and sitemap entries; updated site-wide SEO copy.
+- Repositioned Growth Desk copy as self-service automated delivery without changing existing product codes or prices.
+- Existing Stripe, Supabase, Brevo, opportunity automation, cron jobs, customer access and data structures were retained.
+
+### Verification and remaining launch blockers
+
+- Source edits are committed on the working branch. A pull request and CI validation are still required.
+- No production Vercel deployment or production environment-variable changes have been made.
+- Production readiness must still verify Supabase migrations and RLS, Stripe live checkout/webhooks/customer portal, Brevo sender and delivery, cron authorization and source health, and customer-specific report access.
+- The current public scanner relies on OpenStreetMap/Nominatim/Overpass and website scans. It is a public-business discovery and website-observation preview, not proof of purchase intent. Search coverage depends on public map data.
+- Add rate limiting/abuse protection and SSRF-safe outbound URL validation before treating the anonymous scanner as fully production hardened.
+- Do not claim revenue, customer counts, conversion rates or verified buying intent without recorded evidence.
+- Preserve `public/google33537709fbd10e24.html` and its exact verification contents in every future change.
+- Do not merge to `main` or alter production until CI and preview verification pass and the owner explicitly approves release.
