@@ -1,145 +1,61 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  ArrowRight, BadgeCheck, Building2, ChartNoAxesCombined, CheckCircle2,
-  Clock3, FileSearch, Radar, ShieldCheck, Sparkles, Workflow,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, CheckCircle2, Lightbulb, PlugZap, ShieldCheck, Zap } from "lucide-react";
+import { ApplianceCostCalculator } from "@/components/ApplianceCostCalculator";
 
 export const metadata: Metadata = {
-  title: "MarketVibe | Automated Business Opportunity Intelligence",
-  description: "Discover public business opportunities, verify websites and evidence, and receive scored prospect intelligence automatically.",
+  title: "Free UK Appliance Running Cost Calculator",
+  description: "Estimate how much your appliances cost to run. Free UK electricity calculator with your own p/kWh tariff, plus practical home-energy guides.",
 };
 
-const stages = [
-  { icon: FileSearch, title: "Discover", body: "Search public business listings and opportunity signals across your chosen market." },
-  { icon: ShieldCheck, title: "Verify", body: "Check source links, business websites, contact visibility and evidence freshness." },
-  { icon: ChartNoAxesCombined, title: "Prioritise", body: "See transparent fit, intent, evidence and freshness scores with reasons." },
-  { icon: Workflow, title: "Deliver", body: "Receive matched opportunities through your secure dashboard and scheduled reports." },
-];
-
-const capabilities = [
-  ["Public-source discovery", "Opportunity records retain their original source and capture context."],
-  ["Evidence-led scoring", "Scores explain why a record qualifies; weak or stale evidence is filtered out."],
-  ["Automated delivery", "Paid access, onboarding, matching and report delivery are connected to your account."],
-  ["Customer control", "Manage your subscription and review delivered opportunities from your dashboard."],
+const guides = [
+  { title: "How to find your electricity unit rate", text: "Where to look on a bill, what p/kWh means, and why the standing charge is separate.", tag: "Energy bills" },
+  { title: "Watts, kilowatts and kWh explained", text: "A plain-English guide to the numbers on appliance labels and electricity meters.", tag: "The basics" },
+  { title: "Why appliance running costs vary", text: "Understand cycles, thermostats, standby use and why rated power is only an estimate.", tag: "Appliance use" },
 ];
 
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-[#08030f] text-white">
-      <section className="relative border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(124,58,237,0.38),transparent_25rem),radial-gradient(circle_at_82%_0%,rgba(217,70,239,0.18),transparent_28rem),linear-gradient(135deg,#08030f_0%,#18072b_55%,#05010a_100%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_0.9fr] md:items-center lg:px-8 lg:py-24">
+    <main className="bg-white text-slate-900">
+      <section className="overflow-hidden border-b border-emerald-100 bg-[radial-gradient(circle_at_85%_15%,rgba(16,185,129,0.16),transparent_25rem),linear-gradient(135deg,#f0fdf4_0%,#ffffff_55%,#ecfdf5_100%)]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:items-center lg:px-8 lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet-200">
-              <Sparkles className="h-4 w-4" /> Automated opportunity intelligence
-            </p>
-            <h1 className="mt-6 max-w-3xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Find business opportunities with evidence behind them.
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-violet-100/75 sm:text-lg">
-              MarketVibe discovers public business signals, checks the evidence, scores relevance and freshness, then delivers opportunities to your dashboard. Less guesswork. No fabricated lead lists.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/free-leads" className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-violet-950/30 transition hover:brightness-110">
-                Try the free scanner <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
-                View plans
-              </Link>
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800"><Zap className="h-4 w-4" /> MarketVibe Savings Lab</p>
+            <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Know what your home energy is really costing.</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Use straightforward calculators to estimate appliance electricity costs, understand your tariff and make more informed decisions about everyday energy use.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#calculator" className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-800">Calculate a running cost <ArrowRight className="h-4 w-4" /></a>
+              <Link href="/guides" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">Read free guides</Link>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-violet-100/70">
-              {["Public-source evidence", "Transparent scoring", "Secure customer delivery"].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-violet-300" />{item}</span>
-              ))}
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+              {["Free to use", "Your tariff, your estimate", "No account required"].map(item => <span key={item} className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" />{item}</span>)}
             </div>
           </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-5">
-            <div className="rounded-xl border border-white/10 bg-[#10071c] p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Opportunity workspace</p>
-                  <h2 className="mt-2 text-xl font-semibold">Your market, made actionable</h2>
-                  <p className="mt-1 text-sm text-violet-100/55">Illustrative interface · not customer data</p>
-                </div>
-                <span className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-200"><Radar className="h-6 w-6" /></span>
-              </div>
-              <div className="mt-5 space-y-3">
-                <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold">Source evidence</span>
-                    <span className="text-xs text-emerald-300">Link retained</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-violet-100/65">Original source, capture date and verification status stay attached to each opportunity.</p>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
-                    <ChartNoAxesCombined className="h-5 w-5 text-violet-300" />
-                    <p className="mt-3 text-sm font-semibold">Score breakdown</p>
-                    <p className="mt-1 text-xs leading-5 text-violet-100/55">Fit · intent · evidence · freshness</p>
-                  </div>
-                  <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
-                    <Clock3 className="h-5 w-5 text-violet-300" />
-                    <p className="mt-3 text-sm font-semibold">Scheduled delivery</p>
-                    <p className="mt-1 text-xs leading-5 text-violet-100/55">Matched to your active plan</p>
-                  </div>
-                </div>
-                <div className="rounded-lg border border-violet-300/20 bg-violet-400/10 p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-violet-100"><BadgeCheck className="h-4 w-4" /> Evidence before volume</div>
-                  <p className="mt-2 text-xs leading-5 text-violet-100/65">If the system cannot verify enough suitable records, it reports the shortage instead of inventing companies or intent.</p>
-                </div>
-              </div>
+          <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-2xl shadow-emerald-950/10">
+            <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-800"><PlugZap className="h-6 w-6" /></span><div><p className="text-sm font-semibold text-emerald-800">Start with one appliance</p><p className="text-xs text-slate-500">A simple example, not a typical bill</p></div></div>
+            <div className="mt-6 rounded-2xl bg-slate-950 p-5 text-white">
+              <p className="text-sm text-slate-300">Example: 100-watt appliance</p>
+              <p className="mt-2 text-3xl font-bold">0.5 kWh</p>
+              <p className="mt-1 text-sm text-slate-300">Used for 5 hours</p>
+              <div className="mt-5 border-t border-white/15 pt-4"><p className="text-xs text-slate-400">At an example rate of 25p/kWh</p><p className="mt-1 text-2xl font-semibold">12.5p</p><p className="mt-1 text-xs text-slate-400">Estimated cost for those 5 hours</p></div>
             </div>
+            <p className="mt-4 text-xs leading-5 text-slate-500">The example is illustrative only. Enter the unit rate from your own bill in the calculator below.</p>
           </div>
         </div>
       </section>
-
-      <section className="border-b border-white/10 bg-[#08030f]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-violet-300">How it works</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">From public signal to usable opportunity.</h2>
-            <p className="mt-4 leading-7 text-violet-100/65">A repeatable research and delivery workflow, with source evidence attached at every stage.</p>
-          </div>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {stages.map(({ icon: Icon, title, body }, index) => (
-              <article key={title} className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
-                <div className="flex items-center justify-between"><Icon className="h-6 w-6 text-violet-300" /><span className="text-xs font-semibold text-violet-200/50">0{index + 1}</span></div>
-                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-violet-100/60">{body}</p>
-              </article>
-            ))}
-          </div>
+      <section id="calculator" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8"><ApplianceCostCalculator /></section>
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+          <article className="rounded-2xl border border-slate-200 bg-white p-6"><Calculator className="h-6 w-6 text-emerald-700" /><h2 className="mt-4 font-bold">Use your own tariff</h2><p className="mt-2 text-sm leading-6 text-slate-600">Enter the pence-per-kWh rate from your bill. We do not guess your supplier's tariff or present old prices as current.</p></article>
+          <article className="rounded-2xl border border-slate-200 bg-white p-6"><ShieldCheck className="h-6 w-6 text-emerald-700" /><h2 className="mt-4 font-bold">See the working</h2><p className="mt-2 text-sm leading-6 text-slate-600">The estimate uses watts × hours ÷ 1,000 to calculate kWh, then multiplies by your unit rate.</p></article>
+          <article className="rounded-2xl border border-slate-200 bg-white p-6"><Lightbulb className="h-6 w-6 text-emerald-700" /><h2 className="mt-4 font-bold">Understand the result</h2><p className="mt-2 text-sm leading-6 text-slate-600">Learn what can change real-world use, including appliance cycles, thermostats and standby consumption.</p></article>
         </div>
       </section>
-
-      <section className="border-b border-white/10 bg-[linear-gradient(180deg,#10071c_0%,#08030f_100%)]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid gap-5 md:grid-cols-2">
-            {capabilities.map(([title, body]) => (
-              <div key={title} className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5">
-                <Building2 className="mt-1 h-5 w-5 shrink-0 text-violet-300" />
-                <div><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-violet-100/60">{body}</p></div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-sm font-bold uppercase tracking-wider text-emerald-700">Learn the basics</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Clear answers to everyday energy questions.</h2></div><Link href="/guides" className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-emerald-950">All guides <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="mt-7 grid gap-4 md:grid-cols-3">{guides.map(guide => <article key={guide.title} className="rounded-2xl border border-slate-200 p-6"><BookOpen className="h-5 w-5 text-emerald-700" /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-emerald-700">{guide.tag}</p><h3 className="mt-2 text-lg font-bold text-slate-950">{guide.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{guide.text}</p></article>)}</div>
       </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-violet-300/20 bg-white/[0.05] p-7 sm:p-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="font-serif text-3xl font-semibold">See what is publicly discoverable in your market.</h2>
-              <p className="mt-3 leading-7 text-violet-100/65">Run a free scan for businesses in a location. The preview uses public listings and website checks; it is not a promise that a business is actively buying.</p>
-            </div>
-            <Link href="/free-leads" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-6 py-3.5 text-sm font-bold text-white transition hover:brightness-110">
-              Open free scanner <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <section className="bg-emerald-950 px-4 py-12 text-white sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl"><h2 className="text-2xl font-bold">A useful estimate, not a promise.</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-emerald-100/80">This calculator is an educational estimate based on the values you enter. Actual electricity use can differ because appliances cycle on and off, thermostats change demand, and rated power may not equal average power. It excludes standing charges, taxes and any supplier-specific adjustments. Check your bill and appliance manual for the most accurate figures.</p></div></section>
     </main>
   );
 }
