@@ -4,6 +4,25 @@ import { businessTypes, countries, normalizeLeadSearchInput, searchLiveLeads, se
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+const scanWindows = new Map<string, { count: number; resetAt: number }>();
+
+function isScanRateLimited(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = forwarded || request.headers.get("x-real-ip") || "unknown";
+  const now = Date.now();
+  const current = scanWindows.get(ip);
+  if (!current || current.resetAt <= now) {
+    scanWindows.set(ip, { count: 1, resetAt: now + 10 * 60 * 1000 });
+    if (scanWindows.size > 500) {
+      for (const [key, value] of scanWindows) if (value.resetAt <= now) scanWindows.delete(key);
+    }
+    return false;
+  }
+  if (current.count >= 5) return true;
+  current.count += 1;
+  return false;
+}
+
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
   try {
