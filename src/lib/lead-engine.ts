@@ -29,6 +29,10 @@ export const serviceCategories = [
   "Google profile",
   "Reviews",
   "Local presence",
+  "Property development",
+  "Property marketing",
+  "Lead generation",
+  "Digital marketing",
 ];
 
 export const leadSettings: AdminLeadSettings = {
