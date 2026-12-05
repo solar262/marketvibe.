@@ -316,7 +316,9 @@ async function requestPinnedPublicUrl(value: string, init: RequestInit = {}, tim
     const request = url.protocol === "https:"
       ? httpsRequest(url, options, onResponse)
       : httpRequest(url, options, onResponse);
+    const hardTimeout = setTimeout(() => request.destroy(new Error("Website request exceeded the scan time limit.")), timeoutMs);
     request.setTimeout(timeoutMs, () => request.destroy(new Error("Website request timed out.")));
+    request.on("close", () => clearTimeout(hardTimeout));
     request.on("error", reject);
     request.end();
   });
