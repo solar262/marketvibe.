@@ -71,17 +71,38 @@ $$;
 revoke all on function public.consume_marketvibe_public_scan_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.consume_marketvibe_public_scan_rate_limit(text, integer, integer) to service_role;
 
--- Keep the private operations outbox inaccessible through the public Supabase API.
--- Server workers use the service-role client; the revenue trigger is invoked by PostgreSQL.
-revoke all on function public.claim_marketvibe_operations_outbox(text, integer, integer) from public, anon, authenticated;
-revoke all on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) from public, anon, authenticated;
-revoke all on function public.marketvibe_outbox_revenue_trigger() from public, anon, authenticated;
-grant execute on function public.claim_marketvibe_operations_outbox(text, integer, integer) to service_role;
-grant execute on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) to service_role;
+-- Harden legacy functions when present. Some installations were provisioned outside
+-- the checked-in migration history, so these objects are intentionally optional here.
+do $migration$
+begin
+  if to_regprocedure('public.claim_marketvibe_operations_outbox(text,integer,integer)') is not null then
+    execute 'revoke all on function public.claim_marketvibe_operations_outbox(text, integer, integer) from public, anon, authenticated';
+    execute 'grant execute on function public.claim_marketvibe_operations_outbox(text, integer, integer) to service_role';
+  end if;
 
--- Pin search_path on legacy functions flagged by the Supabase database linter.
-alter function public.decrement_deal_counter() set search_path = pg_catalog, public;
-alter function public.increment_hits() set search_path = pg_catalog, public;
-alter function public.increment_upvotes(integer) set search_path = pg_catalog, public;
-alter function public.nerve_reject_audit_mutation() set search_path = pg_catalog, public;
-alter function public.uuid_generate_v4() set search_path = pg_catalog, public;
+  if to_regprocedure('public.enqueue_marketvibe_operations_event(text,text,jsonb,timestamp with time zone)') is not null then
+    execute 'revoke all on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) from public, anon, authenticated';
+    execute 'grant execute on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) to service_role';
+  end if;
+
+  if to_regprocedure('public.marketvibe_outbox_revenue_trigger()') is not null then
+    execute 'revoke all on function public.marketvibe_outbox_revenue_trigger() from public, anon, authenticated';
+  end if;
+
+  if to_regprocedure('public.decrement_deal_counter()') is not null then
+    execute 'alter function public.decrement_deal_counter() set search_path = pg_catalog, public';
+  end if;
+  if to_regprocedure('public.increment_hits()') is not null then
+    execute 'alter function public.increment_hits() set search_path = pg_catalog, public';
+  end if;
+  if to_regprocedure('public.increment_upvotes(integer)') is not null then
+    execute 'alter function public.increment_upvotes(integer) set search_path = pg_catalog, public';
+  end if;
+  if to_regprocedure('public.nerve_reject_audit_mutation()') is not null then
+    execute 'alter function public.nerve_reject_audit_mutation() set search_path = pg_catalog, public';
+  end if;
+  if to_regprocedure('public.uuid_generate_v4()') is not null then
+    execute 'alter function public.uuid_generate_v4() set search_path = pg_catalog, public';
+  end if;
+end;
+$migration$;
