@@ -190,3 +190,12 @@ Preserve all completed work. Make only relevant changes, run the smallest useful
 3. Resolve the real production blockers: Stripe provider configuration and test checkout/webhook/customer portal; active licensed opportunity source with documented rights and successful non-zero discovery; Vercel Cron authorization and recent successful runs; customer onboarding/profile creation; Brevo delivery and reply handling; and owner/legal business details.
 4. Verify the full test-mode purchase → entitlement → matching → report delivery path with a test customer. No live revenue or customer success claims without evidence.
 5. Do not merge or deploy production until these gates pass and the owner explicitly approves release.
+
+
+### Final branch status — 2026-12-05
+
+- The public website request now has both an inactivity timeout and a hard wall-clock timeout. The response cap remains 1 MB.
+- The launch checklist now includes the scanner migration, preview/API smoke tests, licensed-source verification, and the complete test-mode purchase-to-delivery path.
+- Latest observed Vercel status: the `marketvibe` Preview deployment was still Building/Pending; the `marketvibe-pro` project had a Ready deployment for an earlier branch head, while its newest check was still Pending. The preview URL was not accessible through the web inspection client, so no page-level smoke test is claimed.
+- Codex review of the hardened branch was still running at the last check. One earlier review finding (service-category mismatch) was fixed and its thread resolved.
+- The only confirmed live work completed in this session is branch/PR code and documentation. No production deployment, merge, or database change has occurred.
