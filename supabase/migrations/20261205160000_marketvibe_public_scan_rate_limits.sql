@@ -78,3 +78,10 @@ revoke all on function public.enqueue_marketvibe_operations_event(text, text, js
 revoke all on function public.marketvibe_outbox_revenue_trigger() from public, anon, authenticated;
 grant execute on function public.claim_marketvibe_operations_outbox(text, integer, integer) to service_role;
 grant execute on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) to service_role;
+
+-- Pin search_path on legacy functions flagged by the Supabase database linter.
+alter function public.decrement_deal_counter() set search_path = pg_catalog, public;
+alter function public.increment_hits() set search_path = pg_catalog, public;
+alter function public.increment_upvotes(integer) set search_path = pg_catalog, public;
+alter function public.nerve_reject_audit_mutation() set search_path = pg_catalog, public;
+alter function public.uuid_generate_v4() set search_path = pg_catalog, public;
