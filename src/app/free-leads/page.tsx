@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function FreeLeadsPage() {
-  redirect("/sample");
+export default function LegacyPage() {
+  redirect("/tools/electricity-cost-calculator");
 }
