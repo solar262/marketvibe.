@@ -17,9 +17,9 @@ const playfair = Playfair_Display({
 });
 
 const siteUrl = "https://www.marketvibe1.com";
-const siteTitle = "MarketVibe | Opportunity Intelligence for Modern Prospecting";
+const siteTitle = "MarketVibe | Automated Business Opportunity Intelligence";
 const siteDescription =
-  "Find better prospects faster with opportunity scoring, outreach angles, audit summaries, and faster prospecting for freelancers, agencies, consultants, and service providers.";
+  "Discover public business opportunities, verify source evidence, score relevance and freshness, and receive matched prospect intelligence automatically.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

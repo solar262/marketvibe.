@@ -42,7 +42,7 @@ export const premiumProducts: Record<PremiumProductCode, PremiumProduct> = {
     amount: 75000,
     currency: "eur",
     mode: "subscription",
-    description: "Managed buyer-intent queue, custom niche and territory tracking, weekly reports, and priority support.",
+    description: "Automated higher-volume buyer-intent queue, custom niche and territory tracking, and weekly reporting.",
     entitlement: "growth_desk",
     successDestination: "/onboarding/growth-desk",
   },

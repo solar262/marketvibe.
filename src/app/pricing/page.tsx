@@ -23,6 +23,8 @@ const contactButton =
   "mt-6 inline-flex w-full items-center justify-center rounded-xl border border-violet-300/30 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/10";
 
 export default function PricingPage() {
+  const paymentsEnabled = Boolean(process.env.STRIPE_SECRET_KEY);
+
   return (
     <main className="min-h-screen bg-[#08030f] text-white">
       <section className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(147,51,234,0.32),transparent_34rem)]">
@@ -69,7 +71,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="proof_pack" className={buyButton}>
+              <CheckoutButton product="proof_pack" className={buyButton} disabled={!paymentsEnabled}>
                 Buy Proof Pack
               </CheckoutButton>
             </article>
@@ -102,7 +104,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="radar" className={buyButton}>
+              <CheckoutButton product="radar" className={buyButton} disabled={!paymentsEnabled}>
                 Start Radar
               </CheckoutButton>
             </article>
@@ -117,8 +119,8 @@ export default function PricingPage() {
                 Per month · onboarding applies
               </p>
               <p className="mt-5 min-h-20 leading-7 text-violet-100/75">
-                Managed buyer-intent delivery for businesses that need a more focused
-                niche, territory, and reporting workflow.
+                Self-service agency intelligence with higher-volume weekly delivery,
+                custom niche and territory filters, and automated reporting.
               </p>
               <div className="mt-6 space-y-3 text-sm text-violet-50">
                 {[
@@ -126,7 +128,7 @@ export default function PricingPage() {
                   "Weekly opportunity delivery",
                   "Priority filtering and reporting",
                   "CSV and report exports",
-                  "Priority support",
+                  "Self-service subscription management",
                 ].map((item) => (
                   <p key={item} className="flex gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-fuchsia-300" />
@@ -134,7 +136,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="growth_desk" className={buyButton}>
+              <CheckoutButton product="growth_desk" className={buyButton} disabled={!paymentsEnabled}>
                 Start Growth Desk
               </CheckoutButton>
             </article>
