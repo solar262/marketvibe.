@@ -117,8 +117,8 @@ export default function PricingPage() {
                 Per month · onboarding applies
               </p>
               <p className="mt-5 min-h-20 leading-7 text-violet-100/75">
-                Managed buyer-intent delivery for businesses that need a more focused
-                niche, territory, and reporting workflow.
+                Self-service agency intelligence with higher-volume weekly delivery,
+                custom niche and territory filters, and automated reporting.
               </p>
               <div className="mt-6 space-y-3 text-sm text-violet-50">
                 {[
@@ -126,7 +126,7 @@ export default function PricingPage() {
                   "Weekly opportunity delivery",
                   "Priority filtering and reporting",
                   "CSV and report exports",
-                  "Priority support",
+                  "Self-service subscription management",
                 ].map((item) => (
                   <p key={item} className="flex gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-fuchsia-300" />
