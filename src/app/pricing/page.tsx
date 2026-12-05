@@ -23,6 +23,8 @@ const contactButton =
   "mt-6 inline-flex w-full items-center justify-center rounded-xl border border-violet-300/30 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/10";
 
 export default function PricingPage() {
+  const paymentsEnabled = Boolean(process.env.STRIPE_SECRET_KEY);
+
   return (
     <main className="min-h-screen bg-[#08030f] text-white">
       <section className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(147,51,234,0.32),transparent_34rem)]">
@@ -69,7 +71,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="proof_pack" className={buyButton}>
+              <CheckoutButton product="proof_pack" className={buyButton} disabled={!paymentsEnabled}>
                 Buy Proof Pack
               </CheckoutButton>
             </article>
@@ -102,7 +104,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="radar" className={buyButton}>
+              <CheckoutButton product="radar" className={buyButton} disabled={!paymentsEnabled}>
                 Start Radar
               </CheckoutButton>
             </article>
@@ -134,7 +136,7 @@ export default function PricingPage() {
                   </p>
                 ))}
               </div>
-              <CheckoutButton product="growth_desk" className={buyButton}>
+              <CheckoutButton product="growth_desk" className={buyButton} disabled={!paymentsEnabled}>
                 Start Growth Desk
               </CheckoutButton>
             </article>
