@@ -306,7 +306,7 @@ async function requestPinnedPublicUrl(value: string, init: RequestInit = {}, tim
           else if (typeof value === "string") responseHeaders.set(key, value);
         }
         const status = incoming.statusCode || 502;
-        const body = method === "HEAD" || status === 204 || status === 304 ? null : Buffer.concat(chunks);
+        const body = method === "HEAD" || status === 204 || status === 304 ? null : Buffer.concat(chunks).toString("utf8");
         resolve({ response: new Response(body, { status, headers: responseHeaders }), url: url.toString() });
       });
       incoming.on("error", reject);
