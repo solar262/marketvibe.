@@ -24,6 +24,10 @@ function isScanRateLimited(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (isScanRateLimited(request)) {
+    return NextResponse.json({ error: "Scan limit reached. Please try again in a few minutes." }, { status: 429, headers: { "retry-after": "600" } });
+  }
+
   let payload: Record<string, unknown>;
   try {
     payload = await request.json() as Record<string, unknown>;
