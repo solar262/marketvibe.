@@ -1,70 +1,30 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | MarketVibe Savings Lab",
+  description: "How MarketVibe Savings Lab handles website visits, calculator inputs and messages sent through the contact page.",
+};
+
 const sections = [
-  {
-    title: "Who we are",
-    body: "MarketVibe helps agencies, consultants, and growth teams review public buyer-intent signals, proof packs, dashboards, and related digital access.",
-  },
-  {
-    title: "Information we collect",
-    body: "We may collect your name, email address, company or service interest, city or market search preferences, form submissions, support messages, checkout status, and basic website analytics such as pages visited and referral source.",
-  },
-  {
-    title: "How we use information",
-    body: "We use this information to provide the MarketVibe service, process purchases, deliver paid access, send onboarding and delivery emails, respond to support requests, improve the website, prevent misuse, and understand which pages and features are working.",
-  },
-  {
-    title: "Payments",
-    body: "Payments are handled by Stripe. MarketVibe does not store full card numbers. Stripe may process payment details, billing information, fraud checks, invoices, and subscription status according to its own privacy and security policies.",
-  },
-  {
-    title: "Email and marketing",
-    body: "If you submit your email address, we may send service emails, onboarding emails, payment/access emails, and relevant MarketVibe follow-up messages. You can unsubscribe from marketing emails where an unsubscribe option is provided, or contact us to request removal.",
-  },
-  {
-    title: "Public business data",
-    body: "MarketVibe may display or process publicly visible business information such as business names, websites, public contact pages, generic business emails, phone numbers, social links, public posts, and visible buyer-intent signals. This is used to create proof packs and dashboard outputs for users.",
-  },
-  {
-    title: "Analytics and cookies",
-    body: "We use analytics tools, including Vercel Analytics, to understand visits, page views, button clicks, checkout referrals, and general performance. Your browser may also use cookies or similar technology for login, checkout, security, and site functionality.",
-  },
-  {
-    title: "Service providers",
-    body: "We may use trusted providers such as Vercel for hosting and analytics, Stripe for payments, Brevo for email delivery and contact management, Supabase or similar database providers for storage, and other tools needed to operate the service.",
-  },
-  {
-    title: "Data retention",
-    body: "We keep information only for as long as needed to provide the service, maintain business records, support customers, prevent misuse, meet legal or tax obligations, and improve MarketVibe. Some records may be kept longer where required for accounting, security, or dispute handling.",
-  },
-  {
-    title: "Your choices",
-    body: "You can request access, correction, deletion, or removal from marketing where applicable. Some information may need to be retained for legal, payment, tax, fraud-prevention, or security reasons.",
-  },
-  {
-    title: "Contact",
-    body: "For privacy questions or data requests, contact MarketVibe through the Contact page or email hello@marketvibe1.com.",
-  },
-];
+  ["Calculator inputs", "The electricity calculator runs in your browser. The values you enter are used to calculate the estimate on the page and are not submitted to MarketVibe as part of the calculation."],
+  ["Information you send us", "If you contact us, we receive the information you choose to include in your message, such as your email address and the contents of your enquiry. We use it to respond and keep an appropriate support record."],
+  ["Website analytics", "The website uses Vercel Analytics to understand general website usage and improve performance. Analytics may process technical and usage information such as page views, referring pages and device/browser details."],
+  ["Cookies and similar technologies", "The site and its hosting or analytics providers may use essential or similar technologies for security, performance and measurement. If advertising or additional analytics services are introduced, this notice and any required consent controls will be updated before they are enabled."],
+  ["Advertising and affiliate links", "The site may introduce advertising or affiliate links in the future. If that happens, relevant disclosures will be shown clearly. Third-party sites have their own privacy policies and practices."],
+  ["Service providers", "We use service providers to host and operate the website, including Vercel. Providers process information only as needed to provide their services and under their applicable terms."],
+  ["Retention and your rights", "We retain contact messages only for as long as reasonably needed to respond, maintain records and meet legal obligations. Depending on your location and applicable law, you may have rights to access, correct, delete or restrict the use of personal information."],
+  ["Contact", "For privacy questions or requests, email hello@marketvibe1.com."],
+] as const;
 
 export default function PrivacyPage() {
   return (
-    <main className="bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_45%,#f8fafc_100%)] px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-950/5 sm:p-8">
-        <p className="text-sm font-semibold text-violet-700">MarketVibe</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-slate-500">Last updated: July 2026</p>
-        <p className="mt-6 leading-7 text-slate-700">
-          This Privacy Policy explains how MarketVibe collects, uses, and protects information when you visit the website,
-          request a Proof Pack, use Radar or Growth Desk, contact support, or purchase access.
-        </p>
-      </div>
-
-      <section className="mx-auto mt-6 grid max-w-3xl gap-4">
-        {sections.map((section) => (
-          <div key={section.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-950/5">
-            <h2 className="text-lg font-semibold text-slate-950">{section.title}</h2>
-            <p className="mt-2 leading-7 text-slate-700">{section.body}</p>
-          </div>
-        ))}
+    <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+      <p className="text-sm font-bold uppercase tracking-wider text-emerald-700">MarketVibe Savings Lab</p>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-950">Privacy policy</h1>
+      <p className="mt-3 text-sm text-slate-500">Last updated: 5 December 2026</p>
+      <p className="mt-6 leading-7 text-slate-700">This notice explains how information is handled when you use MarketVibe Savings Lab. It should be read alongside any notices shown by third-party services you choose to visit.</p>
+      <section className="mt-8 space-y-5">
+        {sections.map(([title, body]) => <article key={title} className="border-b border-slate-200 pb-5"><h2 className="text-lg font-bold text-slate-950">{title}</h2><p className="mt-2 leading-7 text-slate-700">{body}</p></article>)}
       </section>
     </main>
   );
