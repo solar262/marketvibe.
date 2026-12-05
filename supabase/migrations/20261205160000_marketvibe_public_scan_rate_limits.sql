@@ -70,3 +70,11 @@ $$;
 
 revoke all on function public.consume_marketvibe_public_scan_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.consume_marketvibe_public_scan_rate_limit(text, integer, integer) to service_role;
+
+-- Keep the private operations outbox inaccessible through the public Supabase API.
+-- Server workers use the service-role client; the revenue trigger is invoked by PostgreSQL.
+revoke all on function public.claim_marketvibe_operations_outbox(text, integer, integer) from public, anon, authenticated;
+revoke all on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) from public, anon, authenticated;
+revoke all on function public.marketvibe_outbox_revenue_trigger() from public, anon, authenticated;
+grant execute on function public.claim_marketvibe_operations_outbox(text, integer, integer) to service_role;
+grant execute on function public.enqueue_marketvibe_operations_event(text, text, jsonb, timestamptz) to service_role;
