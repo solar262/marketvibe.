@@ -326,8 +326,12 @@ async function requestPinnedPublicUrl(value: string, init: RequestInit = {}, tim
 
 async function fetchPublicWebsite(value: string, init: RequestInit = {}, timeoutMs = 9000): Promise<PublicWebsiteResponse> {
   let currentUrl = value;
+  // Enforce one end-to-end budget across DNS resolution, connection, response and every redirect hop.
+  const deadline = Date.now() + timeoutMs;
   for (let redirects = 0; redirects <= 5; redirects += 1) {
-    const result = await requestPinnedPublicUrl(currentUrl, init, timeoutMs);
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 0) throw new Error("Website scan exceeded its total time limit.");
+    const result = await requestPinnedPublicUrl(currentUrl, init, remainingMs);
     if (![301, 302, 303, 307, 308].includes(result.response.status)) return result;
     const location = result.response.headers.get("location");
     if (!location) return result;
