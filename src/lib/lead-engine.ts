@@ -1,5 +1,7 @@
 import { lookup } from "node:dns/promises";
+import { request as httpRequest } from "node:http";
 import { isIP } from "node:net";
+import { request as httpsRequest } from "node:https";
 import type { AdminLeadSettings, BusinessLead, LeadAudit, LeadSearchInput, ScanFinding } from "./types";
 import { normalizeCustomSearchTerm, type SearchMode } from "./custom-search";
 
@@ -236,88 +238,116 @@ async function fetchWithTimeout(url: string, init: RequestInit = {}, timeoutMs =
   }
 }
 
-function isPublicIpAddress(address: string) {
-  const version = isIP(address);
-  if (version === 4) {
-    const [a, b, c] = address.split(".").map(Number);
-    if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
-    if (a === 100 && b >= 64 && b <= 127) return false;
-    if (a === 169 && b === 254) return false;
-    if (a === 172 && b >= 16 && b <= 31) return false;
-    if (a === 192 && (b === 0 || b === 168)) return false;
-    if (a === 198 && (b === 18 || b === 19 || b === 51)) return false;
-    if (a === 203 && b === 0 && c === 113) return false;
-    return true;
-  }
-  if (version === 6) {
-    const normalized = address.toLowerCase().split("%")[0];
-    if (normalized.startsWith("::ffff:")) {
-      const mapped = normalized.slice(7);
-      if (isIP(mapped) === 4) return isPublicIpAddress(mapped);
-    }
-    if (normalized === "::" || normalized === "::1" || normalized.startsWith("fc") || normalized.startsWith("fd") || normalized.startsWith("fe8") || normalized.startsWith("fe9") || normalized.startsWith("fea") || normalized.startsWith("feb") || normalized.startsWith("ff")) return false;
-    if (normalized.startsWith("2001:db8:")) return false;
-    const firstHextet = Number.parseInt(normalized.split(":")[0] || "0", 16);
-    return firstHextet >= 0x2000 && firstHextet <= 0x3fff;
-  }
-  return false;
+function isPublicIpv4(address: string) {
+  if (isIP(address) !== 4) return false;
+  const [a, b, c] = address.split(".").map(Number);
+  if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+  if (a === 100 && b >= 64 && b <= 127) return false;
+  if (a === 169 && b === 254) return false;
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && (b === 0 || b === 168 || (b === 88 && c === 99))) return false;
+  if (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) return false;
+  if (a === 203 && b === 0 && c === 113) return false;
+  return true;
 }
 
-async function assertPublicHttpUrl(value: string) {
+async function resolvePublicIpv4(hostname: string) {
+  const normalized = hostname.replace(/^\\[|\\]$/g, "").toLowerCase();
+  if (!normalized || normalized === "localhost" || normalized.endsWith(".localhost") || normalized.endsWith(".local") || normalized.endsWith(".internal") || normalized.endsWith(".test") || normalized.endsWith(".invalid") || normalized.endsWith(".example")) {
+    throw new Error("Private or reserved website hostnames are not allowed.");
+  }
+  if (isIP(normalized) === 6) throw new Error("IPv6 website addresses are not supported by the public scanner.");
+  if (isIP(normalized) === 4) {
+    if (!isPublicIpv4(normalized)) throw new Error("Private or reserved IP addresses are not allowed.");
+    return { address: normalized, family: 4 };
+  }
+
+  const addresses = await lookup(normalized, { all: true, verbatim: true, family: 4 });
+  if (!addresses.length || addresses.some((entry) => !isPublicIpv4(entry.address))) {
+    throw new Error("Website host does not resolve exclusively to public IPv4 addresses.");
+  }
+  return { address: addresses[0].address, family: 4 as const };
+}
+
+type PublicWebsiteResponse = { response: Response; url: string };
+
+async function requestPinnedPublicUrl(value: string, init: RequestInit = {}, timeoutMs = 9000): Promise<PublicWebsiteResponse> {
   const url = new URL(value);
   if ((url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) {
     throw new Error("Website URL is not an allowed public HTTP address.");
   }
-  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
-  if (!hostname || hostname === "localhost" || hostname.endsWith(".localhost") || hostname.endsWith(".local") || hostname.endsWith(".internal")) {
-    throw new Error("Private website hostnames are not allowed.");
-  }
-  if (isIP(hostname)) {
-    if (!isPublicIpAddress(hostname)) throw new Error("Private or reserved IP addresses are not allowed.");
-    return;
-  }
-  const addresses = await lookup(hostname, { all: true, verbatim: true });
-  if (!addresses.length || addresses.some((entry) => !isPublicIpAddress(entry.address))) {
-    throw new Error("Website host does not resolve exclusively to public IP addresses.");
-  }
+  const expectedPort = url.protocol === "https:" ? "443" : "80";
+  if (url.port && url.port !== expectedPort) throw new Error("Non-standard website ports are not allowed.");
+  const pinnedAddress = await resolvePublicIpv4(url.hostname);
+  const method = (init.method || "GET").toUpperCase();
+  if (method !== "GET" && method !== "HEAD") throw new Error("Website scanner only permits GET and HEAD requests.");
+  const headers = Object.fromEntries(new Headers(init.headers).entries());
+  const pinnedLookup = ((_hostname: string, _options: unknown, callback: (error: NodeJS.ErrnoException | null, address: string, family: number) => void) => {
+    callback(null, pinnedAddress.address, pinnedAddress.family);
+  }) as never;
+
+  return new Promise((resolve, reject) => {
+    const onResponse = (incoming: import("node:http").IncomingMessage) => {
+      const chunks: Buffer[] = [];
+      let bytes = 0;
+      incoming.on("data", (chunk: Buffer | string) => {
+        const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+        bytes += buffer.length;
+        if (bytes > 1_000_000) {
+          incoming.destroy(new Error("Website response exceeded the 1 MB scan limit."));
+          return;
+        }
+        chunks.push(buffer);
+      });
+      incoming.on("end", () => {
+        const responseHeaders = new Headers();
+        for (const [key, value] of Object.entries(incoming.headers)) {
+          if (Array.isArray(value)) value.forEach((item) => responseHeaders.append(key, item));
+          else if (typeof value === "string") responseHeaders.set(key, value);
+        }
+        const status = incoming.statusCode || 502;
+        const body = method === "HEAD" || status === 204 || status === 304 ? null : Buffer.concat(chunks);
+        resolve({ response: new Response(body, { status, headers: responseHeaders }), url: url.toString() });
+      });
+      incoming.on("error", reject);
+    };
+
+    const options = { method, headers, lookup: pinnedLookup, timeout: timeoutMs };
+    const request = url.protocol === "https:"
+      ? httpsRequest(url, options, onResponse)
+      : httpRequest(url, options, onResponse);
+    request.setTimeout(timeoutMs, () => request.destroy(new Error("Website request timed out.")));
+    request.on("error", reject);
+    request.end();
+  });
 }
 
-async function fetchPublicWebsite(value: string, init: RequestInit = {}, timeoutMs = 9000) {
+async function fetchPublicWebsite(value: string, init: RequestInit = {}, timeoutMs = 9000): Promise<PublicWebsiteResponse> {
   let currentUrl = value;
   for (let redirects = 0; redirects <= 5; redirects += 1) {
-    await assertPublicHttpUrl(currentUrl);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
-    let response: Response;
-    try {
-      response = await fetch(currentUrl, { ...init, redirect: "manual", signal: controller.signal });
-    } finally {
-      clearTimeout(timeout);
-    }
-    if (![301, 302, 303, 307, 308].includes(response.status)) return response;
-    const location = response.headers.get("location");
-    if (!location) return response;
-    await response.body?.cancel().catch(() => undefined);
+    const result = await requestPinnedPublicUrl(currentUrl, init, timeoutMs);
+    if (![301, 302, 303, 307, 308].includes(result.response.status)) return result;
+    const location = result.response.headers.get("location");
+    if (!location) return result;
     if (redirects === 5) throw new Error("Website exceeded the redirect limit.");
-    currentUrl = new URL(location, currentUrl).toString();
+    currentUrl = new URL(location, result.url).toString();
   }
   throw new Error("Website redirect could not be completed safely.");
 }
 
 async function scanWebsite(website: string): Promise<WebsiteScan> {
   const started = Date.now();
-  const response = await fetchPublicWebsite(website, {
+  const { response, url: finalUrl } = await fetchPublicWebsite(website, {
     headers: { "user-agent": "MarketVibeLeadEngine/1.0 (+https://marketvibe1.com)" },
   }, 9000);
   const html = await response.text();
-  const finalUrl = response.url || website;
   const contactHref = html.match(/href=["']([^"']*(?:contact|kontakt|book|booking|appointment|get-in-touch)[^"']*)["']/i)?.[1];
   const contactPageUrl = contactHref ? absoluteUrl(contactHref, finalUrl) : "";
   const internalLinks = Array.from(html.matchAll(/href=["']([^"'#]+)["']/gi)).slice(0, 8).map((match) => absoluteUrl(match[1], finalUrl)).filter(Boolean);
   let brokenLinks = 0;
   await Promise.all(internalLinks.map(async (link) => {
     try {
-      const check = await fetchPublicWebsite(link, { method: "HEAD" }, 3000);
+      const { response: check } = await fetchPublicWebsite(link, { method: "HEAD" }, 3000);
       if (check.status >= 400) brokenLinks += 1;
     } catch {
       brokenLinks += 1;
