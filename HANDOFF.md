@@ -170,3 +170,23 @@ Preserve all completed work. Make only relevant changes, run the smallest useful
 - Do not claim revenue, customer counts, conversion rates or verified buying intent without recorded evidence.
 - Preserve `public/google33537709fbd10e24.html` and its exact verification contents in every future change.
 - Do not merge to `main` or alter production until CI and preview verification pass and the owner explicitly approves release.
+
+
+### 2026-12-05 validation and operational findings
+
+- Pull request #36 is open: https://github.com/solar262/marketvibe./pull/36. The working branch remains isolated from `main`.
+- Public website scanning now pins outbound connections to validated public IPv4 addresses, rejects private/reserved hosts and non-standard ports, revalidates every redirect, limits website responses to 1 MB, and only permits GET/HEAD. Public scanner request bodies are capped at 2 KB.
+- Added a Supabase migration, `supabase/migrations/20261205160000_marketvibe_public_scan_rate_limits.sql`, for atomic shared per-IP rate limiting using a salted SHA-256 hash (raw IP is not stored). The same migration revokes public execution of the internal revenue-outbox RPCs and grants server-worker access only.
+- The scanner service-category mismatch found by the automated review was fixed (`Web design` now matches the API allowlist); the review thread was resolved. OpenStreetMap attribution is visible and the score is labelled as a website audit, not buying intent.
+- **The Supabase migration has not been applied to any database.** The scanner API deliberately fails closed until the migration is applied and the service-role environment is available. Apply it to a staging database first, verify the RPC and rate-limit behavior, then schedule production application as part of an approved release.
+- The latest GitHub Actions validation run is recorded as failed; the connected GitHub log endpoint did not return job logs, so the failure cause is not yet established. Do not claim tests passed. Vercel Preview deployments were observed as building/pending for the latest branch head; earlier commits had Ready previews, but the latest head must be rechecked.
+- A read-only Supabase operational snapshot found: automation is not paused; the Stripe provider record is disabled/not configured; the Vercel Cron provider is degraded; the public RSS discovery provider is enabled/operational but recent source runs discovered and qualified zero records; opportunity discovery, matching, proof-pack generation, outreach preparation and owner digest jobs are marked Blocked; there are zero customer profiles and one completed Proof Pack order record dated 2026-07-31; the email provider is marked configured but its last successful run is 2026-07-28; five unmatched-reply exceptions remain open. This means the existing autonomous revenue pipeline is **not currently demonstrated as operational**, despite the existing code and scheduled routes.
+- Production has not been changed: no PR merge, live Vercel deployment, environment-variable edit, database migration, Stripe change, or email change was made.
+
+### Remaining release gates
+
+1. Get a successful latest-head Vercel Preview build and complete page/API smoke tests, including the scanner and its shared rate limiter.
+2. Apply the new migration to staging, verify rate-limit behavior and the restricted outbox grants, and inspect any resulting Supabase security findings.
+3. Resolve the real production blockers: Stripe provider configuration and test checkout/webhook/customer portal; active licensed opportunity source with documented rights and successful non-zero discovery; Vercel Cron authorization and recent successful runs; customer onboarding/profile creation; Brevo delivery and reply handling; and owner/legal business details.
+4. Verify the full test-mode purchase → entitlement → matching → report delivery path with a test customer. No live revenue or customer success claims without evidence.
+5. Do not merge or deploy production until these gates pass and the owner explicitly approves release.
