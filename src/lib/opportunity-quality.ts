@@ -131,7 +131,7 @@ export type ActiveExclusivity = {
 };
 
 const directIntentPattern = /\b(request(?:ing)?|rfp|proposal|quote|supplier|vendor|recommend(?:ation)?|looking for|need(?:s|ed)?|seeking|hiring (?:an?|for)|tender|procurement|contractor|agency|consultant|help with|outsourc(?:e|ing))\b/i;
-const opportunityPattern = /\b(expansion|new location|opening|funding|raised|launch(?:ed|ing)?|project|planning application|permit|contract awarded|major hiring|growth|migration|rebrand|new website|implementation)\b/i;
+const opportunityPattern = /\b(expansion|new location|opening|funding|raised|launch(?:ed|ing)?|project|planning application|planning (?:permission|approval|consent)|permit|contract awarded|major hiring|growth|migration|rebrand|new website|implementation|land (?:acquisition|sale|secured|purchase)|site (?:acquisition|secured|purchase)|new homes|residential development|housing development|development site|construction contract|property development|commercial development|building contract|scheme approved)\b/i;
 const weakSignalPattern = /\b(marketing|sales|customers|leads|pipeline|operations|manual|delay|broken|slow|booking|contact|reviews|seo|visibility|traffic|conversion)\b/i;
 const relevantRolePattern = /\b(founder|owner|ceo|chief|vp|head|director|manager|partner|principal|operations|marketing|growth|sales|revenue|commercial|procurement|property|construction)\b/i;
 const directoryPattern = /\b(yelp|yellowpages|trustpilot|clutch|g2|capterra|facebook|instagram|linkedin|google|bing|duckduckgo|reddit\.com\/r\/all)\b/i;

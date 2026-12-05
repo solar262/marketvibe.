@@ -21,11 +21,49 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 const GDELT_ENDPOINT = "https://api.gdeltproject.org/api/v2/doc/doc";
 const BING_NEWS_ENDPOINT = "https://www.bing.com/news/search";
 const DIRECT_SIGNAL_QUERY = "(\"request for proposal\" OR RFP OR tender OR procurement OR \"invitation to bid\" OR \"looking for\" OR seeking OR \"need a\" OR \"needs a\" OR \"hiring a\" OR \"supplier wanted\" OR \"vendor wanted\" OR \"contract awarded\" OR expansion OR funding OR \"new project\" OR launch OR migration OR rebrand OR implementation)";
-const DIRECT_SIGNAL_PATTERN = /\b(request(?:ing)?|request for proposal|rfp|proposal|quote|supplier|vendor|recommendation|looking for|need(?:s|ed)?|seeking|hiring (?:an?|for)|tender|procurement|invitation to bid|contract awarded|expansion|funding|new project|launch(?:ed|ing)?|migration|rebrand|implementation|planning application|permit issued|new location|major hiring)\b/i;
+const DIRECT_SIGNAL_PATTERN = /\b(request(?:ing)?|request for proposal|rfp|proposal|quote|supplier|vendor|recommendation|looking for|need(?:s|ed)?|seeking|hiring (?:an?|for)|tender|procurement|invitation to bid|contract awarded|expansion|funding|new project|launch(?:ed|ing)?|migration|rebrand|implementation|planning application|planning (?:permission|approval|consent)|permit issued|new location|major hiring|land (?:acquisition|sale|secured|purchase)|site (?:acquisition|secured|purchase)|new homes|residential development|housing development|development site|construction contract|property development|commercial development|building contract|scheme approved)\b/i;
 const STOPWORDS = new Set(["and", "the", "for", "with", "from", "that", "this", "into", "their", "your", "business", "services", "service", "company", "companies", "opportunities", "opportunity", "buyer", "buyers", "high", "value"]);
 
 type DiscoveryTrigger = "admin" | "cron" | "test";
 type SupabaseClient = NonNullable<ReturnType<typeof getSupabaseAdmin>>;
+
+// Internal stock profile: discover evidence-backed UK property and construction
+// opportunities even before the first paying customer arrives. It is never a
+// customer entitlement and is never used for delivery or billing.
+const PLATFORM_INVENTORY_PROFILE: CustomerSearchProfile = {
+  id: "marketvibe-platform-inventory",
+  customer_email: "inventory@marketvibe.invalid",
+  product_code: "proof_pack",
+  status: "active",
+  niche: "property development",
+  target_service: "construction real estate",
+  target_industries: [
+    "construction",
+    "real estate",
+    "housing",
+    "homes",
+    "land",
+    "planning",
+    "residential development",
+    "commercial property",
+    "house building",
+    "property development",
+  ],
+  target_locations: ["United Kingdom"],
+  company_sizes: [],
+  target_job_roles: ["owner", "director", "development manager", "land director", "acquisitions director"],
+  minimum_fit_score: 35,
+  minimum_intent_score: 35,
+  minimum_evidence_score: 50,
+  maximum_record_age_days: 45,
+  opportunity_quantity: 30,
+  delivery_frequency: "weekly",
+  exclusivity_mode: "non_exclusive",
+  exclusivity_period_days: 0,
+  allow_profile_only: false,
+  replacement_policy: "none",
+  metadata: { internal_inventory: true, target_market: "UK builders and real estate agents" },
+};
 
 type GdeltArticle = {
   url?: string;
@@ -328,7 +366,10 @@ async function loadProfiles(supabase: SupabaseClient, profileId?: string) {
   const { data, error } = await query;
   if (error) throw error;
   const profiles = (data || []).map((row) => profileFromRow(row as Record<string, unknown>));
-  return filterProfilesWithActiveEntitlements(supabase, profiles);
+  const entitledProfiles = await filterProfilesWithActiveEntitlements(supabase, profiles);
+  // A targeted admin run should remain limited to the requested paid profile.
+  // Scheduled discovery also maintains reusable, non-customer stock inventory.
+  return profileId ? entitledProfiles : [PLATFORM_INVENTORY_PROFILE, ...entitledProfiles];
 }
 
 async function automationPaused(supabase: SupabaseClient) {
@@ -395,7 +436,12 @@ function insertRow(candidate: Candidate, profile: CustomerSearchProfile, scores:
     customer_summary: buildCustomerSummary(candidate, scores),
     recommended_action: recommendedAction(candidate, scores),
     is_test_data: false,
-    raw_payload: { ...(candidate.raw_payload || {}), search_profile_id: profile.id, customer_email: profile.customer_email, product_code: profile.product_code },
+    raw_payload: {
+      ...(candidate.raw_payload || {}),
+      search_profile_id: profile.id,
+      customer_email: profile.metadata?.internal_inventory === true ? null : profile.customer_email,
+      product_code: profile.product_code,
+    },
     quality_flags: Array.from(new Set(["awaiting_source_verification", ...preliminary.quality_flags])),
     updated_at: nowIso(),
   };

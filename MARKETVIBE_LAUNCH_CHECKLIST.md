@@ -59,3 +59,23 @@
 - [ ] Add Stripe refund/dispute admin review dashboard.
 - [ ] Add richer onboarding status tracking by product.
 - [ ] Add production smoke tests for live public routes.
+
+
+## 2026-12-05 Autonomous Revenue / Public Scanner Release Gates
+
+- [ ] Verify the latest PR #36 Vercel Preview build is Ready for both connected Vercel projects.
+- [ ] Apply `supabase/migrations/20261205160000_marketvibe_public_scan_rate_limits.sql` to a staging database only; confirm the shared rate-limit RPC works across separate server instances.
+- [ ] Confirm the migration restricts the internal operations-outbox RPCs to `service_role`, while the existing premium-order revenue trigger still fires.
+- [ ] Smoke-test `/free-leads` for all supported categories and service choices; confirm the API returns only live public-source records, omits direct contact details, enforces the request-size limit, and returns HTTP 429 after the configured threshold.
+- [ ] Verify OpenStreetMap attribution is visible and that website-audit scores are never described as buying intent.
+- [ ] Confirm the new migration is applied to the production database only as part of an approved production release; the scanner API fails closed before it exists.
+- [ ] Verify a successful, licensed opportunity source produces non-zero discovered and qualified records; a provider marked Operational is not sufficient evidence by itself.
+- [ ] Verify the end-to-end test-mode purchase → entitlement → customer profile → opportunity matching → proof-pack/report → Brevo delivery path.
+- [ ] Confirm Vercel Cron is authorized and recent production job runs have non-zero work where eligible records exist.
+- [ ] Confirm legal entity, privacy, terms, cancellation/refund and data-source rights are accurate before accepting public payments.
+
+### Read-only operational snapshot (2026-12-05)
+
+The connected Supabase project was inspected without changing data or schema. At that time, the Stripe provider record was disabled/not configured, Vercel Cron was degraded, the public RSS provider was enabled but recent source runs discovered and qualified zero records, several downstream jobs were Blocked, there were zero customer profiles, one completed Proof Pack order record dated 2026-07-31, and five unmatched-reply exceptions remained open. The email provider was marked configured, with its last successful run dated 2026-07-28. These are launch blockers to verify, not proof that the corresponding Vercel environment variables are absent.
+
+The scanner hardening migration has been committed to the feature branch but has **not** been applied to staging or production. No production deployment or database mutation has been performed.

@@ -28,6 +28,12 @@ export async function POST(request: Request) {
   });
 
   if (!process.env.STRIPE_SECRET_KEY) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: "Secure payments are temporarily unavailable. Please try again later." },
+        { status: 503, headers: { "cache-control": "no-store", "retry-after": "300" } },
+      );
+    }
     return NextResponse.json({
       url: `${returnOrigin}/payment-success?order=${params.__marketvibe.orderNumber}&product=${params.__marketvibe.premiumProduct}&session_id=demo`,
       mode: "demo",
@@ -38,6 +44,10 @@ export async function POST(request: Request) {
   delete stripeParams.__marketvibe;
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const session = await stripe.checkout.sessions.create(stripeParams);
+
+  if (!session.url) {
+    return NextResponse.json({ error: "Stripe did not return a checkout link." }, { status: 502 });
+  }
 
   return NextResponse.json({ url: session.url });
 }
