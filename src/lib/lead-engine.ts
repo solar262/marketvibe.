@@ -15,6 +15,10 @@ export const businessTypes = [
   "gyms",
   "local shops",
   "ecommerce stores",
+  "estate agents",
+  "building contractors",
+  "architects",
+  "property services",
 ];
 
 export const serviceCategories = [
@@ -336,6 +340,10 @@ function overpassFilter(type: string) {
     gyms: ['["leisure"="fitness_centre"]'],
     "local shops": ['["shop"]'],
     "ecommerce stores": ['["shop"]'],
+    "estate agents": ['["office"="estate_agent"]'],
+    "building contractors": ['["craft"="builder"]'],
+    architects: ['["office"="architect"]'],
+    "property services": ['["office"="property_management"]', '["office"="real_estate"]'],
   };
   return map[type] || ['["shop"]'];
 }
