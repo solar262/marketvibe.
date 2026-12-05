@@ -9,11 +9,13 @@ export function CheckoutButton({
   leadSlug,
   children,
   className,
+  disabled = false,
 }: {
   product: CheckoutProductCode;
   leadSlug?: string;
   children: React.ReactNode;
   className: string;
+  disabled?: boolean;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -45,9 +47,14 @@ export function CheckoutButton({
 
   return (
     <span className="block">
-      <button onClick={checkout} disabled={loading} className={className}>
-        {loading ? "Opening Stripe..." : children}
+      <button onClick={checkout} disabled={loading || disabled} className={className}>
+        {disabled ? "Checkout opening soon" : loading ? "Opening Stripe..." : children}
       </button>
+      {disabled && (
+        <span className="mt-2 block text-center text-xs text-violet-100/55">
+          Secure payment setup is being completed. No payment will be taken yet.
+        </span>
+      )}
       {error && (
         <span className="mt-2 block rounded-lg border border-red-300/40 bg-red-950/30 px-3 py-2 text-sm font-semibold text-red-100">
           {error}
