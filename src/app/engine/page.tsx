@@ -1,69 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Database, FileCheck2, Gauge, MailCheck, Radar, ShieldCheck } from "lucide-react";
+import { ArrowRight, BrainCircuit, Calculator, Database, Radar, ShieldCheck, Workflow } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "MarketVibe Engine | Buyer-Intent Signal Workflow",
-  description: "See how MarketVibe turns public buyer-intent signals into scored opportunities, proof packs, dashboards, and e-mail delivery.",
+  title: "The MarketVibe Platform | Tools, Research & Opportunity Intelligence",
+  description: "Explore the MarketVibe approach to business research: practical tools, decision support, public opportunity signals and evidence-led workflows.",
 };
 
-const steps = [
-  [Database, "Collect", "MarketVibe stores live public signals and saved lead context from configured sources."],
-  [Gauge, "Score", "Each opportunity is ranked by intent, urgency, relevance, pain clarity, and source quality."],
-  [FileCheck2, "Package", "Proof Pack delivery uses verified saved opportunities and never pads with fabricated companies."],
-  [MailCheck, "Deliver", "Stripe webhooks unlock access while Brevo sends onboarding and delivery e-mails."],
+const layers = [
+  [Calculator, "Practical tools", "Interactive calculators and guided scorecards help you test assumptions before you commit time or money."],
+  [BrainCircuit, "AI-assisted workflows", "The platform roadmap is focused on AI that creates useful research and business outputs, with clear limits and transparent usage—not novelty chatbots."],
+  [Radar, "Opportunity intelligence", "The existing specialist engine organizes public opportunity signals with source context, scoring and delivery workflows."],
+  [Workflow, "From insight to action", "The goal is to connect research, decisions and repeatable next steps in one useful workspace."],
 ] as const;
 
 export default function EnginePage() {
   return (
-    <main className="min-h-screen bg-[#08030f] text-white">
-      <section className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.34),transparent_34rem)]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-violet-200 backdrop-blur-xl">
-              <Radar className="h-4 w-4 text-[#a855f7]" />
-              Engine
-            </p>
-            <h1 className="mt-6 font-serif text-4xl font-semibold tracking-tight sm:text-6xl">
-              Signal intake, scoring, proof delivery, and Radar feeds.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-violet-100/70">
-              The production funnel is built around three product codes: Proof Pack, Radar, and Growth Desk. Checkout, webhook classification, entitlements, onboarding, and e-mail delivery all use those server-side codes.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/sample" className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:brightness-110">
-                Get proof pack <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl hover:bg-white/10">
-                Compare plans
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {steps.map(([Icon, title, body]) => (
-              <article key={title} className="rounded-lg border border-white/10 bg-white/5 p-5 shadow-xl shadow-black/10 backdrop-blur-xl">
-                <Icon className="h-7 w-7 text-[#a855f7]" />
-                <h2 className="mt-5 text-xl font-semibold">{title}</h2>
-                <p className="mt-2 text-sm leading-6 text-violet-100/70">{body}</p>
-              </article>
-            ))}
+    <main className="min-h-screen bg-[#080b12] text-white">
+      <section className="border-b border-white/10 bg-[radial-gradient(ellipse_at_18%_0%,rgba(124,58,237,0.2),transparent_34rem)]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-3 py-1.5 text-xs font-semibold text-violet-200"><BrainCircuit className="h-4 w-4" /> Platform overview</p>
+          <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">AI should help you do the work—not just talk about it.</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">MarketVibe is being rebuilt around practical business tools, opportunity research and workflows that turn information into action. We prioritise useful outputs, evidence and transparent limits over inflated AI promises.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/tools" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-violet-100">Explore free tools <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/pricing" className="inline-flex items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5">View current pricing</Link>
           </div>
         </div>
       </section>
-
-      <section className="mx-auto grid max-w-7xl gap-4 px-4 py-14 sm:px-6 lg:grid-cols-3 lg:px-8">
-        {[
-          ["Central products", "proof_pack, radar, and growth_desk are the only products sold publicly."],
-          ["Server entitlements", "Dashboard access is based on stored paid entitlements, not query-string plan claims."],
-          ["Verified delivery", "Proof Pack rows come from live saved leads with real source context where available."],
-        ].map(([title, body]) => (
-          <div key={title} className="rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
-            <ShieldCheck className="h-5 w-5 text-[#a855f7]" />
-            <h2 className="mt-4 font-semibold">{title}</h2>
-            <p className="mt-2 text-sm leading-6 text-violet-100/65">{body}</p>
-          </div>
-        ))}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid gap-4 md:grid-cols-2">
+          {layers.map(([Icon, title, body]) => (
+            <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+              <span className="grid h-11 w-11 place-items-center rounded-xl border border-violet-300/20 bg-violet-300/[0.08] text-violet-200"><Icon className="h-5 w-5" /></span>
+              <h2 className="mt-5 text-xl font-semibold">{title}</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-400">{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="border-y border-white/10 bg-[#0c111b]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1fr] lg:px-8">
+          <div><h2 className="text-2xl font-semibold">Evidence is part of the product.</h2><p className="mt-3 text-sm leading-7 text-slate-400">Opportunity data should retain its source, freshness and limitations. User-entered scorecards must be labelled as estimates. Customer counts, results and testimonials only appear when independently verified.</p></div>
+          <div className="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.04] p-5"><ShieldCheck className="h-6 w-6 text-emerald-300" /><h3 className="mt-4 font-semibold">No fabricated proof</h3><p className="mt-2 text-sm leading-6 text-slate-400">We will not use invented usage figures, fake customer quotes, unsupported market claims or guaranteed-income language to sell the platform.</p></div>
+        </div>
       </section>
     </main>
   );
