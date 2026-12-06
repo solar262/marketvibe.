@@ -174,7 +174,6 @@ export function gdeltArticleToCandidate(article: GdeltArticle, profile: Customer
   const evidence = `${title} ${urlText}`;
   if (!PROPERTY_CONTEXT_PATTERN.test(evidence) || !OPPORTUNITY_SIGNAL_PATTERN.test(evidence)) return null;
 
-  const targetLocation = profile.target_locations.join(", ");
   const sourceDomain = String(article.domain || domainFromUrl(sourceUrl));
   return {
     company_name: subjectFromTitle(title),
