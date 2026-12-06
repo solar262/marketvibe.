@@ -57,10 +57,10 @@ export default function Home() {
               MarketVibe is developing evidence-led research for UK property businesses. Bring public planning and brownfield context together, understand where each finding came from, and see what still needs verifying before you act.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact?topic=property-research" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#142B26] px-5 py-3.5 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#DDE5D4]">
+              <Link href="/contact?topic=property-research" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#142B26] px-5 py-3.5 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#25483D]">
                 Discuss your research needs <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/about" className="inline-flex items-center justify-center rounded-xl border border-[#C9C6BA] bg-[#142B26]/55 px-5 py-3.5 text-sm font-semibold text-[#18231F] transition hover:bg-[#142B26]/10">
+              <Link href="/about" className="inline-flex items-center justify-center rounded-xl border border-[#C9C6BA] bg-white/60 px-5 py-3.5 text-sm font-semibold text-[#18231F] transition hover:bg-[#142B26]/10">
                 About MarketVibe
               </Link>
             </div>
@@ -90,11 +90,11 @@ export default function Home() {
                   <p className="mt-1 text-xs leading-5 text-[#6B756D]">A site inventory entry can provide useful context; it is not proof that a site is available or ready for development.</p>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#D8D5C9] bg-[#142B26]/45 p-4">
+                  <div className="rounded-2xl border border-[#D8D5C9] bg-white/55 p-4">
                     <p className="text-xs font-semibold text-[#355E4D]">Evidence to retain</p>
                     <p className="mt-2 text-sm text-[#59675F]">Source link, reference, location and publication or update date.</p>
                   </div>
-                  <div className="rounded-2xl border border-[#D8D5C9] bg-[#142B26]/45 p-4">
+                  <div className="rounded-2xl border border-[#D8D5C9] bg-white/55 p-4">
                     <p className="text-xs font-semibold text-[#9C563C]">Checks still needed</p>
                     <p className="mt-2 text-sm text-[#59675F]">Current planning position, ownership, site status and suitability.</p>
                   </div>
@@ -119,7 +119,7 @@ export default function Home() {
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {principles.map(({ icon: Icon, title, body }) => (
-            <article key={title} className="rounded-2xl border border-[#D8D5C9] bg-[#142B26]/55 p-6">
+            <article key={title} className="rounded-2xl border border-[#D8D5C9] bg-white/60 p-6">
               <Icon className="h-7 w-7 text-[#A85F43]" />
               <h3 className="mt-5 text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#6B756D]">{body}</p>
@@ -150,7 +150,7 @@ export default function Home() {
         <div className="rounded-3xl border border-[#B86C4B]/30 bg-gradient-to-br from-[#E4E8D9] via-[#F8F5EC] to-[#E8D8CC] p-7 sm:p-10">
           <h2 className="max-w-2xl text-2xl font-semibold sm:text-3xl">Tell us what kind of property opportunities matter to your business.</h2>
           <p className="mt-3 max-w-2xl leading-7 text-[#59675F]">We are validating the first UK research workflows with property businesses. No payment is requested on this page and no live data coverage is implied.</p>
-          <Link href="/contact?topic=property-research" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#142B26] px-5 py-3 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#DDE5D4]">
+          <Link href="/contact?topic=property-research" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#142B26] px-5 py-3 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#25483D]">
             Contact MarketVibe <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
