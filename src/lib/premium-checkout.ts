@@ -12,7 +12,7 @@ import {
   type PremiumProductCode,
 } from "@/lib/premium-products";
 
-const liveOrigin = (process.env.NEXT_PUBLIC_APP_URL || "https://www.marketvibe1.com").replace(/\\/+$/, "");
+const liveOrigin = (process.env.NEXT_PUBLIC_APP_URL || "https://www.marketvibe1.com").replace(/\/+$/, "");
 
 export function checkoutOrigin(request: Request) {
   const origin = request.headers.get("origin") || process.env.NEXT_PUBLIC_APP_URL || liveOrigin;
