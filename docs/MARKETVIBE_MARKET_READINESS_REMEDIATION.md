@@ -17,6 +17,7 @@ Scope: branch-only code and migration preparation. Production is unchanged.
 ## Live findings reconfirmed
 
 - Current Vercel project has a recent READY production deployment. This confirms deployment health only, not market readiness.
+- The official England brownfield dataset page currently reports 40,269 sites, 296 data providers, a collector run on 5 December 2026, new data found on 5 December 2026, and Open Government Licence v3.0. This is a more recent snapshot than the earlier audit; individual site records still require lifecycle and permission checks.
 - Stripe secret and webhook signing secret are absent from the Vercel environment variable listing. Payment-taking therefore remains blocked.
 - The active customer search profiles still target Dallas or have no target geography. No profile data was changed.
 - Current public policies permit unrestricted reads/updates/inserts on legacy tables, and public role grants also include broad table privileges. The proposed migration removes those paths while preserving server-side service-role access.
