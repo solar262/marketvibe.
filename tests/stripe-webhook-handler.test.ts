@@ -50,4 +50,14 @@ assert.match(handlerSource, /customer\.subscription\.deleted/, "subscription.del
 assert.match(handlerSource, /markStripeEventProcessing/, "Webhook must use idempotency guard.");
 assert.match(handlerSource, /releaseFailedStripeEvent/, "Webhook must release idempotency on error so Stripe can retry.");
 
-console.log("Stripe webhook handler tests passed.");
+const checkoutSource = readFileSync(
+  join(process.cwd(), "src", "app", "api", "checkout", "route.ts"),
+  "utf8",
+);
+assert.match(checkoutSource, /status:\s*503/, "Checkout must fail closed when Stripe is not configured.");
+assert.doesNotMatch(checkoutSource, /session_id=demo|mode:\s*"demo"/, "Checkout must never simulate a successful payment.");
+
+assert.match(handlerSource, /status:\s*503/, "Webhook must fail closed when Stripe is not configured.");
+assert.doesNotMatch(handlerSource, /mode:\s*"demo"/, "Webhook must never acknowledge an unverified event as accepted.");
+
+console.log("Stripe webhook and fail-closed checkout tests passed.");
