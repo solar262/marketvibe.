@@ -134,7 +134,7 @@ export function buildGdeltPropertyQuery(profile: CustomerSearchProfile) {
 
 function parseGdeltDate(value: string | undefined) {
   const text = String(value || "").trim();
-  if (!text) return nowIso();
+  if (!text) return null;
   const digits = text.replace(/\D/g, "");
   if (digits.length >= 14) {
     const [year, month, day, hour, minute, second] = [
@@ -149,7 +149,7 @@ function parseGdeltDate(value: string | undefined) {
     if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
   }
   const parsed = new Date(text);
-  return Number.isNaN(parsed.getTime()) ? nowIso() : parsed.toISOString();
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 function subjectFromTitle(title: string) {
@@ -180,8 +180,10 @@ export function gdeltArticleToCandidate(article: GdeltArticle, profile: Customer
     company_name: subjectFromTitle(title),
     company_domain: null,
     company_website: null,
-    company_location: targetLocation || article.sourcecountry || null,
-    company_country: article.sourcecountry || null,
+    // GDELT's sourcecountry describes the publisher, not the property's location.
+    // Never substitute a customer's search area or publisher country as factual location.
+    company_location: null,
+    company_country: null,
     company_industry: profile.niche || PROPERTY_PROFILE_NICHE,
     company_description: title,
     source_type: "public_property_news",
@@ -191,9 +193,9 @@ export function gdeltArticleToCandidate(article: GdeltArticle, profile: Customer
     source_text: title,
     source_published_at: parseGdeltDate(article.seendate),
     captured_at: nowIso(),
-    evidence_status: "public_signal_verified",
+    evidence_status: "unavailable",
     niche: profile.niche || PROPERTY_PROFILE_NICHE,
-    target_location: targetLocation || article.sourcecountry || null,
+    target_location: null,
     is_test_data: false,
     raw_payload: {
       provider: "gdelt_doc_2",
