@@ -44,10 +44,10 @@ export function ContactForm({ offer }: { offer: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-7 grid gap-4 rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+    <form onSubmit={submit} className="mt-7 grid gap-4 rounded-lg border border-stone-200 bg-[#FFFEFA] p-5 shadow-sm">
       <input type="hidden" name="offer" value={offer} />
       {offer !== "general" && (
-        <p className="rounded-md bg-violet-50 p-3 text-sm font-semibold text-violet-900">
+        <p className="rounded-md bg-[#F0E5DC] p-3 text-sm font-semibold text-[#6F3F2F]">
           Enquiry type: {enquiryLabel}
         </p>
       )}
@@ -69,12 +69,12 @@ export function ContactForm({ offer }: { offer: string }) {
       </label>
       <button
         disabled={status === "sending"}
-        className="rounded-md bg-stone-950 px-4 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-md bg-[#142B26] px-4 py-3 text-sm font-semibold text-[#18231F] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
       {status === "sent" && (
-        <p className="rounded-md bg-violet-50 p-3 text-sm text-violet-900">Message sent.</p>
+        <p className="rounded-md bg-[#E7EFE4] p-3 text-sm text-[#315B45]">Message sent.</p>
       )}
       {status === "error" && (
         <p className="rounded-md bg-red-50 p-3 text-sm text-red-800">{errorMessage}</p>
