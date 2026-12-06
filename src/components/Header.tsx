@@ -20,7 +20,7 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 font-semibold text-white">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-400 to-sky-400 text-xs font-black text-[#090b12]">MV</span>
-          <span className="text-[15px] tracking-tight">MarketVibe<span className="ml-1 text-violet-300">AI</span></span>
+          <span className="text-[15px] tracking-tight">MarketVibe</span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-slate-300 lg:flex">
           {links.map(([label, href]) => (
