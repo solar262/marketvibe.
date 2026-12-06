@@ -16,23 +16,23 @@ const steps = [
 
 export default function EnginePage() {
   return (
-    <main className="min-h-screen bg-[#080b12] text-white">
-      <section className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.2),transparent_34rem)]">
+    <main className="min-h-screen bg-[#F3F0E7] text-[#18231F]">
+      <section className="border-b border-[#D8D5C9] bg-[radial-gradient(circle_at_top,rgba(184,108,75,0.14),transparent_34rem)]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <p className="text-sm font-semibold text-violet-300">Research method</p>
+          <p className="text-sm font-semibold text-[#A85F43]">Research method</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">Evidence first. Assumptions clearly labelled.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">MarketVibe is developing a research workflow for UK property businesses. The aim is to make public property context easier to inspect without presenting incomplete records as verified leads.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#59675F]">MarketVibe is developing a research workflow for UK property businesses. The aim is to make public property context easier to inspect without presenting incomplete records as verified leads.</p>
           <div className="mt-8">
-            <Link href="/contact?offer=property-research" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-violet-100">Discuss a research brief <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/contact?offer=property-research" className="inline-flex items-center gap-2 rounded-xl bg-[#142B26] px-5 py-3.5 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#25483D]">Discuss a research brief <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 lg:px-8">
         {steps.map(([Icon, title, body]) => (
-          <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-            <Icon className="h-7 w-7 text-violet-300" />
+          <article key={title} className="rounded-2xl border border-[#D8D5C9] bg-white/60 p-6">
+            <Icon className="h-7 w-7 text-[#A85F43]" />
             <h2 className="mt-5 text-xl font-semibold">{title}</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-400">{body}</p>
+            <p className="mt-2 text-sm leading-7 text-[#6B756D]">{body}</p>
           </article>
         ))}
       </section>
