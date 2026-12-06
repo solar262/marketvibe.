@@ -145,3 +145,16 @@ Commit and push the updated HANDOFF.md and handoff.json on marketvibe-integratio
 
 Preserve all completed work. Make only relevant changes, run the smallest useful tests, update HANDOFF.md and handoff.json before finishing, and return evidence of completion.
 ```
+
+
+## CTO rebuild status — 2026-12-06
+
+- Product direction: MarketVibe is being repositioned as a practical business platform for the AI era, combining free tools, opportunity intelligence and future AI-assisted workflows.
+- Active branch: `revamp/marketvibe-ai-platform`
+- Draft PR: https://github.com/solar262/marketvibe./pull/41
+- Latest branch commit at this update: `94dc3f601a4df68ee5abec318299261239d30358`
+- Implemented in this branch: new homepage, navigation, footer, platform overview, updated pricing presentation, interactive profit calculators, user-input opportunity scorecards, and the product/revenue blueprint.
+- Removed unverified homepage testimonials and vanity metrics.
+- Important limitation: Vercel has rejected Preview deployments because the team exceeded the free daily deployment API limit (`api-deployments-free-per-day`). Do not upgrade or change billing automatically. GitHub Actions validation also failed before any job steps were assigned; logs were unavailable through the connector, so build correctness remains unverified.
+- Next: resolve validation/preview access without changing plans; inspect and test the new interactive tools; build the first genuine provider-backed AI workflow only after provider cost and credential decisions; add conversion/event measurement and consent-based email capture; then complete SEO and sponsorship/affiliate surfaces.
+- Production is unchanged. Do not merge PR #41 or deploy production without explicit approval.
