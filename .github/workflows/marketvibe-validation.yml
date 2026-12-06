@@ -1,6 +1,8 @@
 name: MarketVibe validation
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -8,38 +10,25 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: marketvibe-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-      - run: npm ci
-      - name: Premium product tests
-        run: npx tsx tests/premium-products.test.ts
-      - name: Import tests
-        run: npx tsx tests/sales-navigator-import.test.ts
-      - name: Opportunity lifecycle tests
-        run: npx tsx tests/opportunity-lifecycle.test.ts
-      - name: Premium delivery email tests
-        run: npx tsx tests/premium-delivery-email.test.ts
-      - name: Property source tests
-        run: npx tsx tests/property-opportunity-sources.test.ts
-      - name: Public opportunity discovery tests
-        run: npx tsx tests/public-opportunity-discovery.test.ts
-      - name: Operational completion tests
-        run: npx tsx tests/operational-completion.test.ts
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test
       - name: Production build
-        shell: bash
-        run: set -o pipefail; npm run build 2>&1 | tee marketvibe-build.log
-      - name: Upload build diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: marketvibe-build-diagnostics
-          path: marketvibe-build.log
-          if-no-files-found: ignore
+        run: npm run build
