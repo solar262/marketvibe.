@@ -57,7 +57,7 @@ const principles = [
 ];
 
 export const metadata = {
-  title: "MarketVibe | Practical AI Tools for Business Growth",
+  title: "MarketVibe | Business Tools for the AI Era",
   description:
     "Discover practical AI business tools, opportunity intelligence and profit calculators to research ideas, make better decisions and grow with confidence.",
 };
@@ -71,13 +71,13 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-violet-200">
               <Sparkles className="h-3.5 w-3.5" />
-              Practical AI for people building businesses
+              Business tools for the AI era
             </p>
             <h1 className="mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Make your next business move a <span className="bg-gradient-to-r from-violet-300 via-fuchsia-200 to-sky-300 bg-clip-text text-transparent">smarter one.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Research opportunities, test the numbers and turn ideas into practical action with a growing suite of AI-powered business tools and market intelligence.
+              Research opportunities, test the numbers and turn ideas into practical action with interactive business tools and opportunity intelligence. We are building AI workflows around useful outputs, not hype.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/tools" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-violet-100">
