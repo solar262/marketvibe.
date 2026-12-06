@@ -36,3 +36,11 @@ Scope: branch-only code and migration preparation. Production is unchanged.
 ## Safety boundary
 
 No production code deployment, Supabase migration, profile update, secret change, Stripe action, email send, DNS change or paid service activation was performed.
+
+## Deployment verification — 6 December 2026
+
+- Vercel successfully completed a preview build for commit `d3965336791722d41d846ea33f8724cac54b7efd` on `fix/marketvibe-market-readiness`.
+- The branch subsequently advanced to `a8263651b2a93ec581d444930b2b44301b1906eb`; the successful preview does not yet include that latest commit.
+- Direct Vercel API deployment requests are currently rate-limited by the free daily deployment cap. Do not upgrade the plan or alter production domains to work around this.
+- GitHub Actions validation jobs are failing before runner allocation (zero steps, runner ID 0). This is an infrastructure/runner failure, not evidence that the application tests passed or failed.
+- Production remains unchanged. The latest branch commit must receive a successful build and route-level verification before merge or domain reassignment.
