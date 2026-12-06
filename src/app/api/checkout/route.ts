@@ -28,10 +28,10 @@ export async function POST(request: Request) {
   });
 
   if (!process.env.STRIPE_SECRET_KEY) {
-    return NextResponse.json({
-      url: `${returnOrigin}/payment-success?order=${params.__marketvibe.orderNumber}&product=${params.__marketvibe.premiumProduct}&session_id=demo`,
-      mode: "demo",
-    });
+    return NextResponse.json(
+      { error: "Payments are temporarily unavailable. No payment has been taken." },
+      { status: 503 },
+    );
   }
 
   const stripeParams = { ...params } as Omit<typeof params, "__marketvibe"> & { __marketvibe?: unknown };

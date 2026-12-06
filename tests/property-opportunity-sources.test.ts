@@ -46,7 +46,18 @@ assert.ok(candidate);
 assert.equal(candidate.source_type, "public_property_news");
 assert.equal(candidate.company_name, "Turner");
 assert.equal(candidate.source_published_at, "2026-07-15T08:30:00.000Z");
+assert.equal(candidate.company_location, null, "customer search area must not be presented as property location");
+assert.equal(candidate.company_country, null, "publisher country must not be presented as property country");
+assert.equal(candidate.target_location, null, "unverified article geography must not be used for location matching");
+assert.equal(candidate.evidence_status, "unavailable", "news headline alone is not verified property evidence");
 assert.equal(isGenuinePropertyOpportunity(candidate), true);
+
+const undatedCandidate = gdeltArticleToCandidate({
+  url: "https://example-news.com/property/planning-application-commercial-development",
+  title: "Planning application submitted for commercial development",
+}, profile);
+assert.ok(undatedCandidate);
+assert.equal(undatedCandidate.source_published_at, null, "missing publication date must remain unknown");
 
 const irrelevant = gdeltArticleToCandidate({
   url: "https://example-news.com/lifestyle/best-restaurants-in-dallas",
