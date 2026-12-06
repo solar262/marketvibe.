@@ -68,7 +68,7 @@ export default function PricingPage() {
               <CheckoutButton product="growth_desk" className="mt-7 inline-flex w-full items-center justify-center rounded-xl border border-sky-300/30 bg-sky-300/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-sky-300/20">Start Growth Desk</CheckoutButton>
             </article>
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-slate-500">Opportunity availability, source coverage and delivery cadence depend on configured sources and verified data. MarketVibe does not guarantee sales, revenue or conversion outcomes. AI workspace subscriptions are not advertised until the underlying paid AI workflows are implemented and tested.</p>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-slate-500">Opportunity availability, source coverage and delivery cadence depend on configured sources and verified data. MarketVibe does not guarantee sales, revenue or conversion outcomes.</p>
         </div>
       </section>
       <section className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:px-8">
