@@ -1,54 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, PackageCheck, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
-  ["Home", "/"],
-  ["Engine", "/engine"],
+  ["Platform", "/engine"],
+  ["AI Tools", "/tools"],
+  ["Opportunity Intel", "/lead-search"],
   ["Pricing", "/pricing"],
-  ["Proof Pack", "/sample"],
+  ["Resources", "/business-ideas"],
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#08030f]/90 shadow-sm shadow-black/20 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080b12]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-3 font-semibold text-white">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-violet-300/25 bg-[linear-gradient(145deg,#12051f,#4c1d95_58%,#a855f7)] text-sm font-bold text-white shadow-lg shadow-violet-950/30 ring-1 ring-white/10">MV</span>
-          <span className="truncate">MarketVibe</span>
+        <Link href="/" className="flex items-center gap-3 font-semibold text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-400 to-sky-400 text-xs font-black text-[#090b12]">MV</span>
+          <span className="text-[15px] tracking-tight">MarketVibe<span className="ml-1 text-violet-300">AI</span></span>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex">
+        <nav className="hidden items-center gap-1 text-sm font-medium text-slate-300 lg:flex">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-full px-2 py-1 transition hover:bg-white/10 hover:text-white">
-              {label}
-            </Link>
+            <Link key={href} href={href} className="rounded-lg px-3 py-2 transition hover:bg-white/[0.06] hover:text-white">{label}</Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/sample" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:brightness-110">
-            <PackageCheck className="h-4 w-4" /> Get proof pack
-          </Link>
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link href="/login" className="px-2 py-2 text-sm font-semibold text-slate-300 transition hover:text-white">Sign in</Link>
+          <Link href="/tools" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-violet-100">Explore tools <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
-        <button aria-label="Menu" className="rounded-md border border-white/15 p-2 text-white lg:hidden" onClick={() => setOpen((value) => !value)}>
+        <button aria-label="Toggle menu" aria-expanded={open} className="rounded-lg border border-white/15 p-2 text-white lg:hidden" onClick={() => setOpen((value) => !value)}>
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
       {open && (
-        <div className="border-t border-white/10 bg-[#08030f]/95 px-4 py-4 shadow-xl shadow-black/20 backdrop-blur lg:hidden">
-          <div className="flex flex-col gap-3 text-sm font-medium text-slate-200">
-            {links.map(([label, href]) => (
-              <Link key={href} href={href} className="rounded-lg px-3 py-2 hover:bg-white/10 hover:text-white" onClick={() => setOpen(false)}>
-                {label}
-              </Link>
-            ))}
-            <Link href="/sample" className="rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500 px-3 py-2 text-center font-semibold text-white" onClick={() => setOpen(false)}>
-              Get proof pack
-            </Link>
-          </div>
+        <div className="border-t border-white/10 bg-[#080b12] px-4 py-4 lg:hidden">
+          <nav className="flex flex-col gap-1 text-sm font-medium text-slate-200">
+            {links.map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-3 py-3 hover:bg-white/[0.06]" onClick={() => setOpen(false)}>{label}</Link>)}
+            <Link href="/login" className="rounded-lg px-3 py-3 hover:bg-white/[0.06]" onClick={() => setOpen(false)}>Sign in</Link>
+            <Link href="/tools" className="mt-2 rounded-xl bg-white px-3 py-3 text-center font-bold text-slate-950" onClick={() => setOpen(false)}>Explore free tools</Link>
+          </nav>
         </div>
       )}
     </header>
