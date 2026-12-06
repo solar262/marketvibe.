@@ -6,8 +6,6 @@ import {
   Check,
   Compass,
   FileSearch,
-  Gauge,
-  Radar,
   Sparkles,
   Workflow,
   Zap,
