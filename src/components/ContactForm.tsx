@@ -6,6 +6,14 @@ import { inputClass } from "@/lib/ui";
 export function ContactForm({ offer }: { offer: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const enquiryLabel =
+    offer === "property-research"
+      ? "UK property research"
+      : offer === "agency-partner"
+        ? "Agency Partner"
+        : offer === "data-licence"
+          ? "Data Licence"
+          : "General enquiry";
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,7 +48,7 @@ export function ContactForm({ offer }: { offer: string }) {
       <input type="hidden" name="offer" value={offer} />
       {offer !== "general" && (
         <p className="rounded-md bg-violet-50 p-3 text-sm font-semibold text-violet-900">
-          Enquiry type: {offer === "agency-partner" ? "Agency Partner" : "Data Licence"}
+          Enquiry type: {enquiryLabel}
         </p>
       )}
       <label className="grid gap-1 text-sm font-medium">
