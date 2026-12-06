@@ -21,7 +21,7 @@ type SequenceEmail = {
   textContent: string;
 };
 
-export const marketVibeUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://www.marketvibe1.com").replace(/\\/+$/, "");
+export const marketVibeUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://www.marketvibe1.com").replace(/\/+$/, "");
 export const engineUrl = `${marketVibeUrl}/engine`;
 export const proofPackUrl = `${marketVibeUrl}/sample`;
 export const dashboardUrl = `${marketVibeUrl}/dashboard`;
