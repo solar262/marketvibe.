@@ -27,9 +27,9 @@ export function Footer() {
           <div>
             <Link href="/" className="inline-flex items-center gap-3 font-semibold">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-400 to-sky-400 text-xs font-black text-[#090b12]">MV</span>
-              <span>MarketVibe<span className="ml-1 text-violet-300">AI</span></span>
+              <span>MarketVibe</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">Practical AI tools and opportunity intelligence to help people build, market and grow businesses with better information.</p>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">Practical business tools and opportunity intelligence for people building, marketing and growing businesses.</p>
             <p className="mt-5 text-xs text-slate-600">Useful work. Clear evidence. Better decisions.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
