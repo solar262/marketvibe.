@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
 const links = [
-  ["Home", "/"],
-  ["How it works", "/engine"],
+  ["Research approach", "/engine"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
@@ -15,34 +14,19 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D8D5C9] bg-[#F3F0E7]/90 shadow-sm shadow-[#142B26]/10 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-3 font-semibold text-[#18231F]">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#B86C4B]/35 bg-[#142B26] text-sm font-bold text-[#F8F5EC] shadow-lg">MV</span>
-          <span className="truncate">MarketVibe</span>
+    <header className="sticky top-0 z-40 border-b border-[#d9ded2]/90 bg-[#f4f2e9]/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
+        <Link href="/" className="group flex items-center gap-3 text-[#243d30]">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#294536] text-[11px] font-bold tracking-tight text-[#f4f2e9] transition group-hover:bg-[#71866b]">MV</span>
+          <span className="leading-tight"><span className="block font-serif text-[1.3rem] tracking-[-.03em]">MarketVibe</span><span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[.19em] text-[#829078]">Property intelligence</span></span>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-medium text-[#59675F] lg:flex">
-          {links.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-full px-2 py-1 transition hover:bg-[#142B26]/10 hover:text-[#18231F]">{label}</Link>
-          ))}
+        <nav className="hidden items-center gap-8 lg:flex">
+          {links.map(([label, href]) => <Link key={href} href={href} className="text-[13px] font-medium text-[#68766b] transition hover:text-[#294536]">{label}</Link>)}
+          <Link href="/contact?topic=property-research" className="inline-flex items-center gap-2 rounded-full bg-[#294536] px-5 py-3 text-xs font-semibold text-[#f7f5ed] transition hover:bg-[#1d3528]">Discuss a brief <ArrowUpRight className="h-3.5 w-3.5"/></Link>
         </nav>
-        <Link href="/contact?offer=property-research" className="hidden rounded-xl bg-[#142B26] px-4 py-2 text-sm font-bold text-[#F8F5EC] transition hover:bg-[#25483D] lg:inline-flex">
-          Discuss a brief
-        </Link>
-        <button aria-label="Menu" className="rounded-md border border-[#C9C6BA] p-2 text-[#18231F] lg:hidden" onClick={() => setOpen((value) => !value)}>
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="rounded-full border border-[#cbd2c5] p-2.5 text-[#294536] lg:hidden" onClick={() => setOpen(v => !v)}>{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
       </div>
-      {open && (
-        <div className="border-t border-[#D8D5C9] bg-[#F3F0E7]/95 px-4 py-4 shadow-xl backdrop-blur lg:hidden">
-          <div className="flex flex-col gap-3 text-sm font-medium text-[#35483F]">
-            {links.map(([label, href]) => (
-              <Link key={href} href={href} className="rounded-lg px-3 py-2 hover:bg-[#142B26]/10 hover:text-[#18231F]" onClick={() => setOpen(false)}>{label}</Link>
-            ))}
-            <Link href="/contact?offer=property-research" className="rounded-lg bg-[#142B26] px-3 py-2 text-center font-semibold text-[#F8F5EC]" onClick={() => setOpen(false)}>Discuss a brief</Link>
-          </div>
-        </div>
-      )}
+      {open && <div className="border-t border-[#d9ded2] bg-[#f4f2e9] px-5 py-4 sm:px-8 lg:hidden"><nav className="mx-auto flex max-w-7xl flex-col gap-1">{links.map(([label, href]) => <Link key={href} href={href} className="rounded-xl px-4 py-3 text-sm font-medium text-[#526458] hover:bg-[#e9ede4]" onClick={() => setOpen(false)}>{label}</Link>)}<Link href="/contact?topic=property-research" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#294536] px-5 py-3.5 text-sm font-semibold text-white" onClick={() => setOpen(false)}>Discuss a brief <ArrowUpRight className="h-4 w-4"/></Link></nav></div>}
     </header>
   );
 }
