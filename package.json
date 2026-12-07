@@ -1,5 +1,5 @@
 {
-  "name": "marketvibe-pro",
+  "name": "marketvibe",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,9 @@
     "test:reddit-radar": "node scripts/test-reddit-radar.mjs",
     "test:facebook-radar": "node scripts/test-facebook-radar.mjs",
     "smoke:cron-routes": "node scripts/smoke-cron-routes.mjs",
-    "seed:sql": "node -e \"console.log('Run scripts/seed-demo.sql in Supabase SQL editor')\""
+    "seed:sql": "node -e \"console.log('Run scripts/seed-demo.sql in Supabase SQL editor')\"",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",
@@ -34,6 +36,8 @@
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
     "tsx": "^4.23.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@opennextjs/cloudflare": "1.19.2",
+    "wrangler": "^4.171.0"
   }
 }
