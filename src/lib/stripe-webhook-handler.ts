@@ -85,7 +85,10 @@ export async function handleVerifiedStripeEvent(event: Stripe.Event) {
 
 export async function stripeWebhookResponse(request: Request) {
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
-    return Response.json({ received: true, mode: "demo" });
+    return Response.json(
+      { error: "Stripe webhook is not configured. Event was not accepted." },
+      { status: 503 },
+    );
   }
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
